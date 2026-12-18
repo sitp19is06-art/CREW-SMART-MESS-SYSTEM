@@ -1,0 +1,20 @@
+<style>
+:root{--ink:#172033;--muted:#657187;--line:#e1e6ee;--blue:#185abc;--green:#18864b;--red:#b42318;--bg:#f4f6fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+.shell{max-width:680px;margin:32px auto;padding:0 16px}.shell.wide{max-width:1000px}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}.eyebrow,.step{font-size:11px;font-weight:700;letter-spacing:.09em;color:var(--blue)}h1{font-size:27px;margin:6px 0}h2{font-size:19px;margin:8px 0 16px}.muted,.hint{color:var(--muted)}.muted{font-size:13px}.hint{font-size:12px;line-height:1.5;margin-top:12px}.small-link{font-size:13px;color:var(--blue);white-space:nowrap}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:16px;box-shadow:0 4px 16px rgba(25,40,70,.04)}
+label{display:block;font-size:13px;font-weight:700;margin:16px 0 7px}.required{color:var(--red)}
+input,select{width:100%;border:1px solid #cbd3df;border-radius:8px;padding:12px;font-size:15px;background:#fff;color:var(--ink);min-height:44px}
+button{border:0;border-radius:8px;padding:12px 16px;font-weight:700;cursor:pointer;font-size:14px}.primary{background:var(--blue);color:#fff;width:100%;margin-top:16px}.primary:disabled{opacity:.6;cursor:wait}.secondary{background:#edf2fa;color:#24456f}.compact{padding:9px 12px;width:auto;margin:0}.text-button{background:transparent;color:var(--blue);padding:8px 0;margin-top:12px}.danger{color:var(--red)}
+.message{font-size:13px;margin-top:12px}.message.error,.error-text{color:var(--red)}.message.success{color:var(--green)}.hidden{display:none!important}
+.verified{background:#eef7f1;color:#17683c;padding:12px;border-radius:8px;font-size:13px;font-weight:700;margin:16px 0}
+.section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}.section-heading h2{margin-bottom:4px}
+.beneficiary-card{border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0}.beneficiary-head{display:flex;justify-content:space-between;align-items:center}.beneficiary-head .text-button{margin:0}
+.inline{display:flex;gap:8px}.inline input{flex:1;min-width:0}.inline button{white-space:nowrap}
+.employee-name{font-weight:700;font-size:13px;margin:12px 0}.session{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:10px 0;margin:0;font-weight:400}.session input{width:auto;min-height:0;margin-right:6px}.available{font-size:12px;color:var(--green)}.unavailable{color:#8a93a2;font-size:13px}
+.success-icon{width:54px;height:54px;border-radius:50%;background:#e7f6ed;color:var(--green);font-size:32px;display:grid;place-items:center;margin:0 auto 12px}.success-title{text-align:center;color:var(--green)}#successIntro{text-align:center}.receipt{border:1px solid var(--line);border-radius:9px;margin:18px 0}.receipt-row{display:flex;justify-content:space-between;gap:12px;padding:12px;border-bottom:1px solid var(--line);font-size:13px}.receipt-row:last-child{border:0}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.stat{background:#f1f5fb;border-radius:9px;padding:14px}.stat strong{display:block;font-size:25px}.stat span{font-size:12px;color:var(--muted)}
+.record-list{margin-top:16px}.record{display:grid;grid-template-columns:1fr auto;gap:8px;border-top:1px solid var(--line);padding:14px 0;align-items:center}.record-main span{display:block;font-size:12px;margin-top:5px}.record-action{display:flex;align-items:center}.served-tag{color:var(--green);font-size:12px;font-weight:800}.full{grid-column:1/-1;margin:0}.empty{padding:24px;text-align:center;color:var(--muted);background:#f7f9fc;border-radius:8px}
+@media(max-width:560px){.shell{margin:18px auto}.panel{padding:18px}.topbar{align-items:center}h1{font-size:23px}.inline{flex-direction:column}.filters{grid-template-columns:1fr}.record{grid-template-columns:1fr}.record-action{justify-content:flex-start}.receipt-row{flex-direction:column}}
+</style>

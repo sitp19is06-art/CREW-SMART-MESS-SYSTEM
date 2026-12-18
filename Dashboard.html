@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head><base target="_top"><?!= include('Styles'); ?></head>
+<body>
+<main class="shell wide">
+  <header class="topbar"><div><div class="eyebrow">COMPANY MESS</div><h1>Mess Control Panel</h1><p class="muted">Verify registrations and record food distribution.</p></div><a class="small-link" href="./">Employee form</a></header>
+
+  <section id="loginPanel" class="panel">
+    <div class="step">AUTHORIZED MESS STAFF</div><h2>Dashboard sign-in</h2>
+    <label for="pin">Mess PIN</label><input id="pin" type="password" placeholder="Enter staff PIN">
+    <button class="primary" onclick="login()">Sign in</button><div id="loginMessage" class="message"></div>
+  </section>
+
+  <section id="dashboardPanel" class="panel hidden">
+    <div class="section-heading"><div><div class="step">LIVE MEAL DISTRIBUTION</div><h2>Serving status</h2></div><button class="secondary compact" onclick="logout()">Sign out</button></div>
+    <div class="filters">
+      <div><label for="date">Meal date</label><select id="date"></select></div>
+      <div><label for="session">Meal session</label><select id="session" onchange="loadDashboard()"><option>Breakfast</option><option>Lunch</option><option>Dinner</option></select></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong id="total">0</strong><span>Registered</span></div>
+      <div class="stat"><strong id="pending">0</strong><span>Pending</span></div>
+      <div class="stat"><strong id="served">0</strong><span>Served</span></div>
+    </div>
+    <label for="search">Search Employee ID or name</label><input id="search" placeholder="Search..." oninput="debouncedLoad()">
+    <div id="list" class="record-list"></div>
+    <div id="dashboardMessage" class="message"></div>
+  </section>
+</main>
+<script>
+let token=null, timer=null, dates=null;
+function login() {
+  const pin=document.getElementById('pin').value;
+  google.script.run.withSuccessHandler(r=>{
+    token=r.token;
+    document.getElementById('loginPanel').classList.add('hidden');
+    document.getElementById('dashboardPanel').classList.remove('hidden');
+    google.script.run.withSuccessHandler(d=>{
+      dates=d;
+      document.getElementById('date').innerHTML=`<option value="${d.today}">Today (${d.today})</option><option value="${d.tomorrow}">Tomorrow (${d.tomorrow})</option>`;
+      loadDashboard();
+    }).getAppBootstrap();
+  }).withFailureHandler(e=>msg('loginMessage',e.message)).createMessSession(pin);
+}
+function logout(){token=null;document.getElementById('dashboardPanel').classList.add('hidden');document.getElementById('loginPanel').classList.remove('hidden');document.getElementById('pin').value='';}
+function debouncedLoad(){clearTimeout(timer);timer=setTimeout(loadDashboard,250);}
+function loadDashboard(){
+  if(!token)return;
+  google.script.run.withSuccessHandler(d=>{
+    document.getElementById('total').textContent=d.total;
+    document.getElementById('pending').textContent=d.pending;
+    document.getElementById('served').textContent=d.served;
+    const list=document.getElementById('list');
+    if(!d.rows.length){list.innerHTML='<div class="empty">No registrations found for this date and session.</div>';return;}
+    list.innerHTML=d.rows.map(r=>`
+      <div class="record">
+        <div class="record-main"><strong>${esc(r.employeeId)} — ${esc(r.employeeName)}</strong><span class="muted">Applicant: ${esc(r.applicantId)} · Ref: ${esc(r.registrationId)}</span></div>
+        <div class="record-action">${r.servingStatus==='SERVED'?'<span class="served-tag">SERVED</span>':`<button class="primary compact" onclick="markServed('${esc(r.registrationId)}')">Mark served</button>`}</div>
+        ${r.servingStatus==='SERVED'?`<div class="hint full">Served ${esc(r.servedAt)} by ${esc(r.servedBy)}</div>`:''}
+      </div>`).join('');
+  }).withFailureHandler(e=>msg('dashboardMessage',e.message)).getDashboardData(token,document.getElementById('date').value,document.getElementById('session').value,document.getElementById('search').value);
+}
+function markServed(regId){
+  const staffId=prompt('Enter your mess staff ID to confirm food distribution:');
+  if(!staffId)return;
+  google.script.run.withSuccessHandler(()=>loadDashboard()).withFailureHandler(e=>msg('dashboardMessage',e.message)).markMealServed(token,regId,staffId);
+}
+function msg(id,text){const el=document.getElementById(id);el.textContent=text;el.className='message error';}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+document.addEventListener('change',e=>{if(e.target.id==='date')loadDashboard();});
+</script>
+</body>
+</html>
